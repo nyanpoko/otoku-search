@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="おトク横断検索" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>おトク横断検索 | ポイントUPモール・ベネフィット・Vpass</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='56' fill='white'>🔍</text></svg>" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --pointup: #059669;
+      --benefit: #d97706;
+      --smbc: #16a34a;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title-group h1 {
+      font-size: 1.3rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      border-color: #cbd5e1;
+    }
+
+    .search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      font-size: 1rem;
+      padding: 12px 38px 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .clear-btn.visible {
+      display: block;
+    }
+
+    .search-submit {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .search-submit:hover {
+      background: var(--primary-hover);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chips-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .chip:hover {
+      background: #e2e8f0;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fff;
+    }
+
+    .service-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-pointup { background: var(--pointup); }
+    .dot-benefit { background: var(--benefit); }
+    .dot-smbc { background: var(--smbc); }
+    .dot-all { background: var(--primary); }
+
+    .service-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .link-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-subtle);
+      transition: background 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .link-btn.primary {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .link-btn.primary:hover {
+      background: #dbeafe;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .notice-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+    }
+
+    .notice-box p {
+      margin: 0 0 8px;
+    }
+
+    .notice-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .notice-box code {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Settings panel */
+    .settings-panel {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .settings-panel.open {
+      display: block;
+    }
+
+    .settings-panel h2 {
+      font-size: 0.95rem;
+      margin: 0 0 8px;
+    }
+
+    .settings-panel p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .settings-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .settings-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .save-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #059669;
+      min-height: 1.2em;
+    }
+
+    /* Google CSE styling tweaks */
+    .gsc-control-cse {
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+    }
+
+    @media (max-width: 520px) {
+      .search-form {
+        flex-direction: column;
+      }
+      .search-submit {
+        padding: 12px;
+      }
+      .title-group h1 {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>おトク横断検索</h1>
+        <p>ポイントUPモール・ベネフィット・三井住友カード（Vpass）</p>
+      </div>
+      <button type="button" class="icon-btn" id="toggleSettingsBtn">⚙ 設定</button>
+    </header>
+
+    <!-- 設定パネル（Google 検索エンジンID） -->
+    <section class="settings-panel" id="settingsPanel">
+      <h2>Google プログラム可能検索エンジンID（cx）の設定</h2>
+      <p>
+        画面内に直接リンク一覧を表示するには、Google プログラム可能検索エンジンで発行した検索エンジンIDを入力してください。
+        （HTMLファイル内の <code>DEFAULT_PSE_ID</code> に書き込んでおくと、PC・スマホ共通で最初から有効になります）
+      </p>
+      <div class="settings-row">
+        <input type="text" id="pseIdInput" class="settings-input" placeholder="例: a1b2c3d4e5f6g7h8i" />
+        <button type="button" class="save-btn" id="savePseIdBtn">保存して反映</button>
+      </div>
+      <div class="status-msg" id="settingsStatus"></div>
+    </section>
+
+    <!-- 検索フォーム -->
+    <section class="search-card">
+      <form class="search-form" id="searchForm">
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="店名・ショップ名を入力（例：ドトール、mouse、スタバ）"
+            autocomplete="off"
+          />
+          <button type="button" class="clear-btn" id="clearBtn" aria-label="クリア">×</button>
+        </div>
+        <button type="submit" class="search-submit">検索</button>
+      </form>
+
+      <div class="chips-row" id="historyRow">
+        <span class="chips-label">よく検索:</span>
+        <button type="button" class="chip" data-q="ドトール">ドトール</button>
+        <button type="button" class="chip" data-q="mouse">mouse</button>
+      </div>
+    </section>
+
+    <!-- 1画面まとめ検索結果（Google PSE） -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">1画面まとめリンク集（公開ページ横断）</h2>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button type="button" class="tab-btn active" data-site="">すべて</button>
+        <button type="button" class="tab-btn" data-site="pointupmall.com">ポイントUPモール</button>
+        <button type="button" class="tab-btn" data-site="bs.benefit-one.inc">ベネフィット</button>
+        <button type="button" class="tab-btn" data-site="smbc-card.com">三井住友・Vpass</button>
+      </div>
+
+      <div id="pseContainer">
+        <div class="empty-state" id="pseEmptyState">
+          上の検索窓に店名やショップ名を入れて検索すると、各サービスの個別ページリンクがここに一覧表示されます。
+        </div>
+        <div class="gcse-searchresults-only" data-gname="otoku-results" data-linkTarget="_blank"></div>
+      </div>
+
+      <div class="notice-box" id="pseSetupNotice" style="display: none;">
+        <p><strong>このエリアに個別ページのリンク一覧を表示するには、Google 検索エンジンID（cx）の設定が必要です。</strong></p>
+        <p>右上の <strong>「⚙ 設定」</strong> からIDを入力するか、HTMLファイル内の <code>DEFAULT_PSE_ID</code> に貼り付けてください。設定前でも下のボタンから各サービスを検索できます。</p>
+      </div>
+    </section>
+
+    <!-- 各サービスのクイック検索リンク -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">サービス別クイック検索</h2>
+        <button type="button" class="icon-btn" id="openAllBtn" style="padding: 5px 10px; font-size: 0.78rem;">
+          まとめて別タブで開く
+        </button>
+      </div>
+
+      <div class="quick-grid" id="quickGrid">
+        <!-- JSで描画 -->
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ============================================================
+    // ★ここにご自身の Google プログラム可能検索エンジンID（cx）を
+    //   入れておくと、PCでもスマホでも設定不要ですぐ動きます。
+    //   例: const DEFAULT_PSE_ID = '0123456789abcdef0';
+    // ============================================================
+    const DEFAULT_PSE_ID = '321114f597ec14ea8';
+
+    const STORAGE_KEY_PSE = 'otoku_pse_id';
+    const STORAGE_KEY_HISTORY = 'otoku_search_history';
+
+    const SERVICES = [
+      {
+        id: 'pointup',
+        name: 'ポイントUPモール',
+        desc: '三井住友・セディナのショップ別ポイント倍率',
+        dotClass: 'dot-pointup',
+        siteDomain: 'pointupmall.com',
+        officialUrl: (q) => q
+          ? `https://www.google.com/search?q=${encodeURIComponent(`site:pointupmall.com ${q}`)}`
+          : 'https://pointupmall.com/',
+        topUrl: 'https://pointupmall.com/'
+      },
+      {
+        id: 'benefit',
+        name: 'ベネフィット・ステーション',
+        desc: 'クーポン・会員優待メニュー',
+        dotClass: 'dot-benefit',
+        siteDomain: 'bs.benefit-one.inc',
+        officialUrl: (q) => q
+          ? `https://www.google.com/search?q=${encodeURIComponent(`site:bs.benefit-one.inc ${q}`)}`
+          : 'https://bs.benefit-one.inc/',
+        topUrl: 'https://bs.benefit-one.inc/'
+      },
+      {
+        id: 'smbc',
+        name: '三井住友カード / Vpass',
+        desc: 'Vポイントアップ対象店・キャンペーン',
+        dotClass: 'dot-smbc',
+        siteDomain: 'smbc-card.com',
+        officialUrl: (q) => q
+          ? `https://www.google.com/search?q=${encodeURIComponent(`site:smbc-card.com ${q}`)}`
+          : 'https://www.smbc-card.com/mem/index.jsp',
+        topUrl: 'https://www.smbc-card.com/mem/index.jsp'
+      },
+      {
+        id: 'all',
+        name: '3サービス一括（Google）',
+        desc: '上の3サイトだけをまとめてGoogle検索',
+        dotClass: 'dot-all',
+        siteDomain: '',
+        officialUrl: (q) => {
+          const domains = '(site:pointupmall.com OR site:bs.benefit-one.inc OR site:smbc-card.com)';
+          return `https://www.google.com/search?q=${encodeURIComponent(q ? `${domains} ${q}` : domains)}`;
+        },
+        topUrl: null
+      }
+    ];
+
+    let currentQuery = '';
+    let currentSiteFilter = '';
+    let pseLoaded = false;
+
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const quickGrid = document.getElementById('quickGrid');
+    const historyRow = document.getElementById('historyRow');
+    const filterTabs = document.getElementById('filterTabs');
+    const pseEmptyState = document.getElementById('pseEmptyState');
+    const pseSetupNotice = document.getElementById('pseSetupNotice');
+    const settingsPanel = document.getElementById('settingsPanel');
+    const toggleSettingsBtn = document.getElementById('toggleSettingsBtn');
+    const pseIdInput = document.getElementById('pseIdInput');
+    const savePseIdBtn = document.getElementById('savePseIdBtn');
+    const settingsStatus = document.getElementById('settingsStatus');
+    const openAllBtn = document.getElementById('openAllBtn');
+
+    function getPseId() {
+      const saved = localStorage.getItem(STORAGE_KEY_PSE);
+      return (saved && saved.trim()) || DEFAULT_PSE_ID.trim();
+    }
+
+    function loadPseScript(cx) {
+      if (!cx) {
+        pseSetupNotice.style.display = 'block';
+        pseEmptyState.style.display = 'none';
+        return;
+      }
+      pseSetupNotice.style.display = 'none';
+      if (pseLoaded) return;
+
+      window.__gcse = {
+        parsetags: 'onload',
+        callback: () => {
+          pseLoaded = true;
+          if (currentQuery) {
+            executePseSearch();
+          }
+        }
+      };
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://cse.google.com/cse.js?cx=${encodeURIComponent(cx)}`;
+      document.head.appendChild(script);
+    }
+
+    function executePseSearch() {
+      const cx = getPseId();
+      if (!cx || !currentQuery) return;
+
+      const element = window.google?.search?.cse?.element?.getElement('otoku-results');
+      if (element) {
+        pseEmptyState.style.display = 'none';
+        const q = currentSiteFilter ? `site:${currentSiteFilter} ${currentQuery}` : currentQuery;
+        element.execute(q);
+      }
+    }
+
+    function renderQuickLinks() {
+      const q = currentQuery.trim();
+      quickGrid.innerHTML = SERVICES.map((s) => {
+        const searchUrl = s.officialUrl(q);
+        const searchLabel = q ? `「${escapeHtml(q)}」を検索` : 'Googleで探す';
+        const topBtn = s.topUrl
+          ? `<a class="link-btn" href="${s.topUrl}" target="_blank" rel="noopener noreferrer">公式トップ</a>`
+          : '';
+
+        return `
+          <div class="service-card">
+            <div class="service-head">
+              <span class="dot ${s.dotClass}"></span>
+              <span>${s.name}</span>
+            </div>
+            <p class="service-desc">${s.desc}</p>
+            <div class="btn-row">
+              <a class="link-btn primary" href="${searchUrl}" target="_blank" rel="noopener noreferrer">${searchLabel}</a>
+              ${topBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) && parsed.length ? parsed : ['ドトール', 'mouse', 'スターバックス'];
+      } catch {
+        return ['ドトール', 'mouse', 'スターバックス'];
+      }
+    }
+
+    function saveHistory(q) {
+      if (!q) return;
+      const list = getHistory().filter((item) => item !== q);
+      list.unshift(q);
+      const trimmed = list.slice(0, 8);
+      localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(trimmed));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      historyRow.innerHTML = `<span class="chips-label">履歴:</span>` + list.map(
+        (item) => `<button type="button" class="chip" data-q="${escapeHtml(item)}">${escapeHtml(item)}</button>`
+      ).join('');
+    }
+
+    function runSearch(query) {
+      currentQuery = query.trim();
+      searchInput.value = currentQuery;
+      clearBtn.classList.toggle('visible', Boolean(currentQuery));
+      renderQuickLinks();
+
+      if (currentQuery) {
+        saveHistory(currentQuery);
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('q', currentQuery);
+          history.replaceState(null, '', url.toString());
+        } catch {}
+        executePseSearch();
+      } else {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('q');
+          history.replaceState(null, '', url.toString());
+        } catch {}
+        if (getPseId()) {
+          pseEmptyState.style.display = 'block';
+        }
+      }
+    }
+
+    // イベント設定
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSearch(searchInput.value);
+    });
+
+    searchInput.addEventListener('input', () => {
+      clearBtn.classList.toggle('visible', Boolean(searchInput.value));
+    });
+
+    clearBtn.addEventListener('click', () => {
+      runSearch('');
+      searchInput.focus();
+    });
+
+    historyRow.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      runSearch(chip.dataset.q || '');
+    });
+
+    filterTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      filterTabs.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSiteFilter = btn.dataset.site || '';
+      if (currentQuery) {
+        executePseSearch();
+      }
+    });
+
+    openAllBtn.addEventListener('click', () => {
+      const q = searchInput.value.trim() || currentQuery;
+      if (!q) {
+        alert('先に店名・ショップ名を入力してください');
+        searchInput.focus();
+        return;
+      }
+      SERVICES.slice(0, 3).forEach((s) => {
+        window.open(s.officialUrl(q), '_blank', 'noopener,noreferrer');
+      });
+    });
+
+    toggleSettingsBtn.addEventListener('click', () => {
+      settingsPanel.classList.toggle('open');
+      pseIdInput.value = getPseId();
+      settingsStatus.textContent = '';
+    });
+
+    savePseIdBtn.addEventListener('click', () => {
+      const val = pseIdInput.value.trim();
+      localStorage.setItem(STORAGE_KEY_PSE, val);
+      settingsStatus.textContent = '保存しました。再読み込みします...';
+      setTimeout(() => location.reload(), 400);
+    });
+
+    // 初期化
+    renderHistory();
+    renderQuickLinks();
+    loadPseScript(getPseId());
+
+    const initialQ = new URLSearchParams(window.location.search).get('q');
+    if (initialQ) {
+      runSearch(initialQ);
+    }
+  </script>
+</body>
+</html>
