@@ -541,7 +541,7 @@
           </div>
         </div>
         <div class="empty-state" id="empty-pointup">検索するとポイントUPモールの結果がここに表示されます。</div>
-        <div class="gcse-searchresults-only" data-gname="res-pointup" data-webSearchResultSetSize="5" data-linkTarget="_blank" data-queryParameterName="cse_disabled"></div>
+        <div class="gcse-searchresults-only" data-gname="res-pointup" data-webSearchResultSetSize="10" data-linkTarget="_blank" data-queryParameterName="cse_disabled"></div>
       </section>
 
       <!-- ベネフィット・ステーション -->
@@ -577,7 +577,7 @@
       {
         id: 'pointup',
         gname: 'res-pointup',
-        siteDomain: 'pointupmall.com/shop/',
+        siteDomain: 'pointupmall.com',
         topUrl: 'https://pointupmall.com/'
       },
       {
@@ -642,6 +642,47 @@
       });
     }
 
+    function filterPointupResults() {
+      const container = document.querySelector('[data-service="pointup"]');
+      if (!container) return;
+
+      const items = Array.from(container.querySelectorAll('.gsc-expansionArea .gsc-webResult.gsc-result'));
+      if (!items.length) return;
+
+      const shopRegex = /^https?:\/\/pointupmall\.com\/shop\/(\d+)\b/i;
+      const matched = [];
+
+      items.forEach((item) => {
+        const link = item.querySelector('a.gs-title');
+        const url = link ? (link.getAttribute('data-ctorig') || link.href || '') : '';
+        const m = url.match(shopRegex);
+        if (m) {
+          matched.push({ item, shopId: m[1] });
+        }
+      });
+
+      if (matched.length > 0) {
+        const seenShopIds = new Set();
+        const keepSet = new Set();
+
+        for (const entry of matched) {
+          if (seenShopIds.has(entry.shopId)) continue;
+          seenShopIds.add(entry.shopId);
+          keepSet.add(entry.item);
+          if (keepSet.size >= 5) break;
+        }
+
+        items.forEach((item) => {
+          item.style.display = keepSet.has(item) ? '' : 'none';
+        });
+      } else {
+        // /shop/ ページが1件も無い場合はそのまま最大5件表示（空になるのを防ぐ）
+        items.forEach((item, idx) => {
+          item.style.display = idx < 5 ? '' : 'none';
+        });
+      }
+    }
+
     function loadPseScript(cx) {
       if (!cx) {
         pseSetupNotice.style.display = 'block';
@@ -656,6 +697,15 @@
           pseLoaded = true;
           if (currentQuery) {
             executeAllPse();
+          }
+        },
+        searchCallbacks: {
+          web: {
+            rendered: (gname) => {
+              if (gname === 'res-pointup') {
+                filterPointupResults();
+              }
+            }
           }
         }
       };
